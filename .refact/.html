@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>menz.one – Premium Men's Products</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --cream: #faf6f0;
+        --sand: #e8d9c0;
+        --tan: #c9a97a;
+        --brown: #8b6340;
+        --darkbrown: #4a3420;
+        --white: #ffffff;
+        --text: #2e1f0e;
+        --subtext: #7a5c3c;
+        --accent: #c9a97a;
+        --radius: 14px;
+        --shadow: 0 8px 32px rgba(74, 52, 32, 0.12);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 2px solid var(--sand);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: clamp(12px, 2vw, 18px) clamp(20px, 5vw, 80px);
+        box-shadow: 0 2px 16px rgba(74, 52, 32, 0.08);
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 900;
+        color: var(--darkbrown);
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--tan);
+      }
+      .nav-tagline {
+        font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+        color: var(--subtext);
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .nav-amazon-badge {
+        background: var(--tan);
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 20px;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--darkbrown) 0%,
+          var(--brown) 55%,
+          var(--tan) 100%
+        );
+        color: var(--white);
+        padding: clamp(60px, 10vw, 120px) clamp(20px, 8vw, 120px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hero-text {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+      }
+      .hero-eyebrow {
+        font-size: clamp(0.7rem, 1.3vw, 0.9rem);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--sand);
+        margin-bottom: 16px;
+        font-weight: 400;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        margin-bottom: 20px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--sand);
+      }
+      .hero p {
+        font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.82);
+        max-width: 480px;
+        margin-bottom: 32px;
+      }
+      .hero-cta {
+        display: inline-block;
+        background: var(--white);
+        color: var(--darkbrown);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 14px 32px;
+        border-radius: 40px;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.15s;
+      }
+      .hero-cta:hover {
+        background: var(--sand);
+        color: var(--darkbrown);
+        transform: translateY(-2px);
+      }
+      .hero-badge {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: 20px;
+        padding: clamp(20px, 3vw, 36px) clamp(24px, 4vw, 44px);
+        text-align: center;
+        backdrop-filter: blur(8px);
+      }
+      .hero-badge .num {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        color: var(--sand);
+        display: block;
+      }
+      .hero-badge .lbl {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* ── SECTION TITLES ── */
+      .section-header {
+        text-align: center;
+        padding: clamp(50px, 8vw, 80px) clamp(20px, 5vw, 80px) 0;
+      }
+      .section-header .eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--tan);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .section-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 900;
+        color: var(--darkbrown);
+        margin-bottom: 10px;
+      }
+      .section-header p {
+        color: var(--subtext);
+        font-size: clamp(0.9rem, 1.3vw, 1rem);
+        max-width: 540px;
+        margin: 0 auto;
+      }
+      .divider {
+        width: 60px;
+        height: 3px;
+        background: var(--tan);
+        border-radius: 2px;
+        margin: 16px auto 0;
+      }
+
+      /* ── CAROUSEL WRAPPER ── */
+      .carousel-section {
+        padding: clamp(30px, 5vw, 60px) 0 clamp(50px, 7vw, 80px);
+      }
+
+      .carousel-container {
+        position: relative;
+        max-width: 100%;
+        overflow: hidden;
+        padding: 20px clamp(16px, 4vw, 60px);
+      }
+      .carousel-track {
+        display: flex;
+        gap: clamp(16px, 2.5vw, 28px);
+        transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+      }
+
+      /* ── PRODUCT CARD ── */
+      .product-card {
+        flex: 0 0 clamp(240px, calc(25% - 21px), 300px);
+        background: var(--white);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1.5px solid var(--sand);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 48px rgba(74, 52, 32, 0.18);
+      }
+
+      .card-img-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+        background: var(--cream);
+      }
+      .card-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .product-card:hover .card-img-wrap img {
+        transform: scale(1.06);
+      }
+      .card-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: var(--darkbrown);
+        color: var(--white);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 12px;
+      }
+      .card-body {
+        padding: clamp(14px, 2vw, 22px);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-category {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--tan);
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .card-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+        font-weight: 700;
+        color: var(--darkbrown);
+        line-height: 1.35;
+        margin-bottom: 8px;
+        flex: 1;
+      }
+      .card-rating {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .stars {
+        color: var(--tan);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+      }
+      .rating-count {
+        font-size: 0.75rem;
+        color: var(--subtext);
+      }
+      .card-price-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .card-price {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+        font-weight: 900;
+        color: var(--brown);
+      }
+      .card-price-old {
+        font-size: 0.82rem;
+        color: #bbb;
+        text-decoration: line-through;
+        margin-left: 6px;
+      }
+      .card-discount {
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 8px;
+      }
+      .buy-btn {
+        display: block;
+        width: 100%;
+        background: var(--darkbrown);
+        color: var(--white);
+        text-align: center;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 12px 20px;
+        border-radius: 8px;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        border: none;
+        cursor: pointer;
+      }
+      .buy-btn:hover {
+        background: var(--brown);
+        transform: translateY(-1px);
+      }
+      .buy-btn svg {
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+
+      /* ── CAROUSEL NAV ARROWS ── */
+      .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--white);
+        border: 2px solid var(--sand);
+        color: var(--darkbrown);
+        border-radius: 50%;
+        width: clamp(38px, 5vw, 50px);
+        height: clamp(38px, 5vw, 50px);
+        font-size: 1.2rem;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(74, 52, 32, 0.12);
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.15s;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .carousel-btn:hover {
+        background: var(--darkbrown);
+        color: var(--white);
+        transform: translateY(-50%) scale(1.08);
+      }
+      .carousel-btn.prev {
+        left: 4px;
+      }
+      .carousel-btn.next {
+        right: 4px;
+      }
+
+      /* ── DOTS ── */
+      .carousel-dots {
+        text-align: center;
+        margin-top: 22px;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--sand);
+        margin: 0 4px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .dot.active {
+        background: var(--brown);
+        transform: scale(1.35);
+      }
+
+      /* ── CATEGORY TABS ── */
+      .cat-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 clamp(20px, 5vw, 80px) 30px;
+      }
+      .cat-tab {
+        background: var(--white);
+        color: var(--darkbrown);
+        border: 2px solid var(--sand);
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .cat-tab.active,
+      .cat-tab:hover {
+        background: var(--darkbrown);
+        color: var(--white);
+        border-color: var(--darkbrown);
+      }
+
+      /* ── WHY US STRIP ── */
+      .why-strip {
+        background: var(--darkbrown);
+        color: var(--white);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(20px, 4vw, 60px);
+        padding: clamp(40px, 6vw, 60px) clamp(20px, 6vw, 80px);
+      }
+      .why-item {
+        text-align: center;
+        max-width: 200px;
+      }
+      .why-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+      .why-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .why-desc {
+        font-size: 0.82rem;
+        color: var(--sand);
+        line-height: 1.6;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--white);
+        border-top: 2px solid var(--sand);
+        text-align: center;
+        padding: clamp(30px, 4vw, 50px) 20px;
+      }
+      footer .logo {
+        display: block;
+        margin-bottom: 8px;
+      }
+      footer p {
+        font-size: 0.82rem;
+        color: var(--subtext);
+      }
+      footer a {
+        color: var(--tan);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .product-card {
+          flex: 0 0 clamp(200px, calc(50% - 14px), 280px);
+        }
+      }
+      @media (max-width: 560px) {
+        .product-card {
+          flex: 0 0 clamp(200px, 80vw, 300px);
+        }
+        .hero {
+          justify-content: center;
+          text-align: center;
+        }
+        .hero p {
+          margin: 0 auto 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div>
+        <div class="logo">menz<span>.</span>one</div>
+        <div class="nav-tagline">Premium Men's Picks</div>
+      </div>
+      <div class="nav-amazon-badge">🛒 Shop on Amazon</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Curated for the Modern Man</p>
+        <h1>Elevate Every<br /><em>Detail</em> of<br />Your Life</h1>
+        <p>
+          Hand-picked men's essentials , fashion, tech, and lifestyle — all
+          available on Amazon with one click.
+        </p>
+        <a href="#products" class="hero-cta">Explore Products ↓</a>
+      </div>
+      <div class="hero-badge">
+        <span class="num">50+</span>
+        <span class="lbl">Curated Products</span>
+      </div>
+    </section>
+
+    <!-- CATEGORY TABS -->
+    <div id="products" class="section-header">
+      <p class="eyebrow">Collections</p>
+      <h2>Shop by Category</h2>
+      <p>Everything a man needs, sourced and reviewed.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="cat-tabs" style="margin-top: 28px">
+      <button class="cat-tab active" onclick="showCategory('all', this)">
+        All
+      </button>
+
+      <button class="cat-tab" onclick="showCategory('fashion', this)">
+        Fashion
+      </button>
+      <button class="cat-tab" onclick="showCategory('fitness', this)">
+        Fitness
+      </button>
+      <button class="cat-tab" onclick="showCategory('tech', this)">
+        Tech & Gadgets
+      </button>
+      <button class="cat-tab" onclick="showCategory('accessories', this)">
+        Accessories
+      </button>
+    </div>
+
+    <!-- CAROUSELS -->
+    <div id="carousels-root"></div>
+
+    <!-- WHY US -->
+    <section class="why-strip">
+      <div class="why-item">
+        <div class="why-icon">⭐</div>
+        <div class="why-title">Curated Quality</div>
+        <div class="why-desc">
+          Every product is hand-picked and reviewed for real men.
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🚚</div>
+        <div class="why-title">Amazon Fast Delivery</div>
+        <div class="why-desc">
+          Prime eligible items ship within 7 days to your door.
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💰</div>
+        <div class="why-title">Best Prices</div>
+        <div class="why-desc">
+          Direct links to Amazon's competitive pricing every day.
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔒</div>
+        <div class="why-title">Secure Purchase</div>
+        <div class="why-desc">
+          All transactions handled safely through Amazon checkout.
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="logo">menz<span style="color: var(--tan)">.</span>one</span>
+      <p>
+        © 2025 menz.one &nbsp;|&nbsp; We earn commissions from Amazon affiliate
+        links. <a href="#">Privacy Policy</a>
+      </p>
+      <p style="margin-top: 6px; font-size: 0.75rem; color: #b0956b">
+        Amazon and the Amazon logo are trademarks of Amazon.com, Inc.
+      </p>
+    </footer>
+
+    <script>
+      // ─────────────────────────────────────────────
+      //  PRODUCT DATA  (replace image URLs and Amazon links as needed)
+      // ─────────────────────────────────────────────
+      const products = [
+        // FASHION
+        {
+          id: 1,
+          cat: "fashion",
+          badge: "Best Seller",
+          category: "Fashion",
+          name: "Veirdo® Men’s Casual Ribbed Polo Collar Knit T-Shirt | Regular Fit Half Sleeve Polo for Men | Flat Knit Textured T-Shirt Perfect for Office, Party, Travel",
+          price: "999",
+          oldPrice: "2699",
+          discount: "63 off",
+          rating: "★★★★★",
+          ratingCount: "(12k reviews)",
+          img: "https://m.media-amazon.com/images/I/61-AfC2hTCL._SY741_.jpg",
+          link: "https://amzn.to/4d7wdA7",
+        },
+        {
+          id: 2,
+          cat: "fashion",
+          badge: "",
+          category: "Fashion",
+          name: "KOTTY Mens Regular Fit|Classic Design with Stylish Look |Day Comfort|Mide Rise Strachable Jeans",
+          price: "399",
+          oldPrice: "1999",
+          discount: "80 off",
+          rating: "★★★★☆",
+          ratingCount: "(9.1k reviews)",
+          img: "https://m.media-amazon.com/images/I/61dFcpPdJkL._SY741_.jpg",
+          link: "https://amzn.to/48Go0S5",
+        },
+
+        {
+          id: 5,
+          cat: "fashion",
+          badge: "",
+          category: "Fashion",
+          name: "Pinkmint Men's Solid Shirt | Soft Cotton Blend | Casual Shirt | Plain | Full Sleeve - Regular Fit (Available in Plus Size)",
+          price: "399",
+          oldPrice: "1999",
+          discount: "80 off",
+          rating: "★★★★☆",
+          ratingCount: "(7.8k reviews)",
+          img: "https://m.media-amazon.com/images/I/31NfkV9hKXL.jpg",
+          link: "https://amzn.to/4eqQW4g",
+        },
+
+        {
+          id: 3,
+          cat: "fashion",
+          badge: "Top Rated",
+          category: "Fashion",
+          name: "YOONIKK Men's Varsity Jacket, Boston Letter Print, Zip Front, Striped Ribbed Cuffs",
+          price: "599",
+          oldPrice: "2499",
+          discount: "76 off",
+          rating: "★★★★★",
+          ratingCount: "(25k reviews)",
+          img: "https://m.media-amazon.com/images/I/41are7fhWZL.jpg",
+          link: "https://amzn.to/4eJhL3R",
+        },
+
+        {
+          id: 4,
+          cat: "fashion",
+          badge: "",
+          category: "Fashion",
+          name: "BULLMER Trendy Clothing Set with Oversized T-Shirt & Pants Co-ords for Men",
+          price: "599",
+          oldPrice: "2499",
+          discount: "76 off",
+          rating: "★★★★★",
+          ratingCount: "(4.4k reviews)",
+          img: "https://m.media-amazon.com/images/I/61x+uMvPmqL._SY500_.jpg",
+          link: "https://amzn.to/4uwzZKx",
+        },
+
+        // TECH
+        {
+          id: 16,
+          cat: "tech",
+          badge: "Best Seller",
+          category: "Tech & Gadgets",
+          name: "Braun BT5410 Beard Trimmer for Men, Lifetime Sharp Blades, 39 Length Settings, 100-Min Runtime, Waterproof, 5 Min Quick Charge, Precision Trimming Comb, German Engineering",
+          price: "1899",
+          oldPrice: "2499",
+          discount: "24% off",
+          rating: "★★★★★",
+          ratingCount: "(40k reviews)",
+          img: "https://m.media-amazon.com/images/I/71CRfJznHoL._SY450_.jpg",
+          link: "https://amzn.to/4twILr3",
+        },
+
+        {
+          id: 17,
+          cat: "tech",
+          badge: "Top Rated",
+          category: "Tech & Gadgets",
+          name: "Ambrane 20000mAh Powerbank with in-Build Type C Cable, 22.5W Fast Charging, USB & Type C Output, Power Delivery, Quick Charge for iPhone, Android Mobile & Tablets, Earbuds, (Stylo N20, Black)",
+          price: "1499",
+          oldPrice: "2799",
+          discount: "46 %off",
+          rating: "★★★★☆",
+          ratingCount: "(18k reviews)",
+          img: "https://m.media-amazon.com/images/I/71zqv+i9eTL._SX569_.jpg",
+          link: "https://amzn.to/42Ks4Nw",
+        },
+
+        {
+          id: 18,
+          cat: "tech",
+          badge: "",
+          category: "Tech & Gadgets",
+          name: "FUR JADEN Anti Theft Number Lock Backpack Bag with 15.6 Inch Laptop Compartment, USB Charging Port & Organizer Pocket for Men Women Boys Girls",
+          price: "589",
+          oldPrice: "2000",
+          discount: "71% off",
+          rating: "★★★★★",
+          ratingCount: "(22k reviews)",
+          img: "https://m.media-amazon.com/images/I/71PRQKJNdHL._SX679_.jpg",
+          link: "https://amzn.to/4cTddoE",
+        },
+
+        {
+          id: 19,
+          cat: "tech",
+          badge: "New",
+          category: "Tech & Gadgets",
+          name: "Boat Rockerz 411, 40Ms Low Latency, 40Hrs Battery, 40Mm Drivers, ENx Tech, Stream Ad Free Music via App Support, Bluetooth Headphones, Wireless Over Ear Headphone with Mic (Active Black)",
+          price: "1299",
+          oldPrice: "2999",
+          discount: "57% off",
+          rating: "★★★★★",
+          ratingCount: "(35k reviews)",
+          img: "https://m.media-amazon.com/images/I/71QdB7hDCAL._SL1500_.jpg",
+          link: "https://amzn.to/3QDD4K9",
+        },
+
+        // ACCESSORIES
+        {
+          id: 21,
+          cat: "accessories",
+          badge: "Best Seller",
+          category: "Accessories",
+          name: "Bella Vita Luxury | Long Lasting Men Perfume Gift Set | 4x20ml | Perfume for Man | Gift for Man | Woody, Citrusy, Oud Premium Fragrance | KLUB, OUD, CEO, G.O.A.T",
+          price: "549",
+          oldPrice: "849",
+          discount: "35 off",
+          rating: "★★★★★",
+          ratingCount: "(6.1k reviews)",
+          img: "https://m.media-amazon.com/images/I/61nXqUaTMVL._SX569_.jpg",
+          link: "https://amzn.to/4elFsyT",
+        },
+
+        {
+          id: 22,
+          cat: "accessories",
+          badge: "",
+          category: "Accessories",
+          name: "Waterproof Anti Tarnish Snake Patti Design 3mm Stainless Steel Neck Chain",
+          price: "249",
+          oldPrice: "999",
+          discount: "75 %off",
+          rating: "★★★★★",
+          ratingCount: "(3.4k reviews)",
+          img: "https://m.media-amazon.com/images/I/61zs4C+-G8L._SY575_.jpg",
+          link: "https://amzn.to/42gTavE",
+        },
+
+        {
+          id: 23,
+          cat: "accessories",
+          badge: "Top Rated",
+          category: "Accessories",
+          name: "LORENZ Analogue Black Dial Men's Watch & Black Sunglasses Combo for Men |Gift Combo Set for Men & Boys (CM-103SN)Ray-Ban Wayfarer Classic Sunglasses",
+          price: "341",
+          oldPrice: "1999",
+          discount: "83% off",
+          rating: "★★★★★",
+          ratingCount: "(8.9k reviews)",
+          img: "https://m.media-amazon.com/images/I/81NZY4Ftj4L._SX679_.jpg",
+          link: "https://amzn.to/48GoyY9",
+        },
+
+        {
+          id: 24,
+          cat: "accessories",
+          badge: "",
+          category: "Accessories",
+          name: "AMERICANVIBER Modern Analog Watch, Silver and Black Two-Tone Stainless Steel Band, Octagonal Case, White Dial for Men",
+          price: "428",
+          oldPrice: "1199",
+          discount: "64% off",
+          rating: "★★★★☆",
+          ratingCount: "(2.7k reviews)",
+          img: "https://m.media-amazon.com/images/I/51BGiIthBAL._SY575_.jpg",
+          link: "https://amzn.to/3OHgHTv",
+        },
+
+        {
+          id: 25,
+          cat: "accessories",
+          badge: "New",
+          category: "Accessories",
+          name: "WildHorn Wildhorn India Oliver Green Leather Men's Wallet (WH7311GREEN)",
+          price: "489",
+          oldPrice: "2499",
+          discount: "80 off",
+          rating: "★★★★☆",
+          ratingCount: "(1.8k reviews)",
+          img: "https://m.media-amazon.com/images/I/71hnP4MhW0L._SX569_.jpg",
+          link: "https://amzn.to/4elSRa8",
+        },
+      ];
+
+      // ─────────────────────────────────────────────
+      //  BUILD CAROUSELS
+      // ─────────────────────────────────────────────
+      const CATEGORIES = [
+        { key: "fashion", label: "Men's Fashion" },
+
+        { key: "tech", label: "Tech & Gadgets" },
+        { key: "accessories", label: "Accessories" },
+      ];
+
+      let activeCategory = "all";
+      const root = document.getElementById("carousels-root");
+      const carouselStates = {}; // per carousel: { index }
+
+      function buildCarouselHTML(catKey, catLabel, items) {
+        if (!items.length) return "";
+        const cid = "carousel-" + catKey;
+        const cards = items
+          .map(
+            (p) => `
+    <div class="product-card">
+      <div class="card-img-wrap">
+        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
+        <img src="${p.img}" alt="${p.name}" loading="lazy"
+             onerror="this.src='https://placehold.co/400x400/e8d9c0/4a3420?text=${encodeURIComponent(p.name.substring(0, 12))}'"/>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${p.category}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-rating">
+          <span class="stars">${p.rating}</span>
+          <span class="rating-count">${p.ratingCount}</span>
+        </div>
+        <div class="card-price-row">
+          <div>
+            <span class="card-price">${p.price}</span>
+            ${p.oldPrice ? `<span class="card-price-old">${p.oldPrice}</span>` : ""}
+          </div>
+          ${p.discount ? `<span class="card-discount">${p.discount}</span>` : ""}
+        </div>
+        <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="buy-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.47 17.2C18.25 18.87 14.98 19.77 12.13 19.77c-4.04 0-7.68-1.49-10.43-3.96-.22-.19-.02-.46.24-.31 2.97 1.73 6.64 2.77 10.43 2.77 2.56 0 5.37-.53 7.96-1.63.39-.17.72.25.47.56zm1.33-1.52c-.3-.38-1.97-.18-2.72-.09-.23.03-.26-.17-.06-.32 1.33-.94 3.52-.67 3.77-.35.25.32-.07 2.53-1.32 3.58-.19.17-.38.08-.29-.13.28-.71.9-2.3.62-2.69z"/><path d="M17.5 3.79v-.8a.45.45 0 0 0-.45-.45h-8.1a.45.45 0 0 0-.45.45v.8L6 8.25v10.5a1.2 1.2 0 0 0 1.2 1.2h9.6a1.2 1.2 0 0 0 1.2-1.2V8.25L17.5 3.79zm-8.1-.35h5.2v.35H9.4v-.35zm7.1 15.31H7.5V8.75h9v10z"/></svg>
+          Buy on Amazon
+        </a>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+
+        // count dots
+        const visibleCount = getVisibleCount();
+        const totalDots = Math.max(1, items.length - visibleCount + 1);
+        const dots = Array.from(
+          { length: totalDots },
+          (_, i) =>
+            `<span class="dot${i === 0 ? " active" : ""}" onclick="goToSlide('${cid}',${i})"></span>`,
+        ).join("");
+
+        return `
+    <div class="carousel-section" id="section-${catKey}">
+      <div class="section-header">
+        <p class="eyebrow">${catLabel}</p>
+        <div class="divider"></div>
+      </div>
+      <div class="carousel-container" id="${cid}">
+        <button class="carousel-btn prev" onclick="slide('${cid}',-1)" aria-label="Previous">&#8592;</button>
+        <div class="carousel-track" id="track-${catKey}">${cards}</div>
+        <button class="carousel-btn next" onclick="slide('${cid}',1)" aria-label="Next">&#8594;</button>
+      </div>
+      <div class="carousel-dots" id="dots-${catKey}">${dots}</div>
+    </div>
+  `;
+      }
+
+      function getVisibleCount() {
+        const w = window.innerWidth;
+        if (w < 560) return 1;
+        if (w < 900) return 2;
+        if (w < 1200) return 3;
+        return 4;
+      }
+
+      function renderCarousels(catFilter) {
+        const toShow =
+          catFilter === "all"
+            ? CATEGORIES
+            : CATEGORIES.filter((c) => c.key === catFilter);
+        root.innerHTML = toShow
+          .map((c) => {
+            const items = products.filter((p) => p.cat === c.key);
+            return buildCarouselHTML(c.key, c.label, items);
+          })
+          .join("");
+        // reset states
+        toShow.forEach((c) => {
+          carouselStates["carousel-" + c.key] = { index: 0 };
+        });
+      }
+
+      function slide(cid, dir) {
+        const track = document.querySelector("#" + cid + " .carousel-track");
+        if (!track) return;
+        const catKey = cid.replace("carousel-", "");
+        const items = products.filter((p) => p.cat === catKey);
+        const vis = getVisibleCount();
+        const max = Math.max(0, items.length - vis);
+        const state = carouselStates[cid] || { index: 0 };
+        state.index = Math.max(0, Math.min(max, state.index + dir));
+        carouselStates[cid] = state;
+        applySlide(cid, state.index);
+      }
+
+      function goToSlide(cid, idx) {
+        carouselStates[cid] = { index: idx };
+        applySlide(cid, idx);
+      }
+
+      function applySlide(cid, idx) {
+        const container = document.getElementById(cid);
+        if (!container) return;
+        const track = container.querySelector(".carousel-track");
+        const cards = track.querySelectorAll(".product-card");
+        if (!cards.length) return;
+        const cardW = cards[0].offsetWidth;
+        const gap = parseFloat(getComputedStyle(track).gap) || 24;
+        track.style.transform = `translateX(-${idx * (cardW + gap)}px)`;
+        // update dots
+        const catKey = cid.replace("carousel-", "");
+        const dotsEl = document.getElementById("dots-" + catKey);
+        if (dotsEl) {
+          dotsEl
+            .querySelectorAll(".dot")
+            .forEach((d, i) => d.classList.toggle("active", i === idx));
+        }
+      }
+
+      function showCategory(cat, btn) {
+        activeCategory = cat;
+        document
+          .querySelectorAll(".cat-tab")
+          .forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        renderCarousels(cat);
+      }
+
+      // init
+      renderCarousels("all");
+      window.addEventListener("resize", () => renderCarousels(activeCategory));
+    </script>
+  </body>
+</html>
